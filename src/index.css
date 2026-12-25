@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --forest-deep: #071711;
+  --forest-mid: #0c261c;
+  --forest-soft: #143b2a;
+  --gold-antique: #c9a24b;
+  --gold-bright: #e4c778;
+  --gold-bronze: #8b6b28;
+  --ivory: #f7f0df;
+  --ivory-muted: rgba(247, 240, 223, 0.78);
+  --amber-glow: #ffbd68;
+  --crimson: #7a1e24;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-script: "Caveat", cursive, serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--forest-deep);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--forest-deep);
+    color: var(--ivory);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button {
+    font-family: var(--font-body);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Soft vertical float for the swipe-up cue arrow */
+@keyframes cue-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+.animate-cue-float {
+  animation: cue-float 2.1s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+/* Gentle shimmer on the antique-gold hairline border / button */
+@keyframes soft-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 24px rgba(255, 189, 104, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(255, 189, 104, 0.42);
+  }
+}
+
+.animate-gift-glow {
+  animation: soft-breathe 2.8s ease-in-out infinite;
+}
+
+/* Snowfall keyframes used in the 2D fallback */
+@keyframes fall-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 110vh, 0);
+    opacity: 0;
+  }
+}
+
+.fallback-snowflake {
+  animation: fall-drift var(--duration, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.star-twinkle {
+  animation: star-twinkle 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cue-float,
+  .animate-gift-glow,
+  .fallback-snowflake,
+  .star-twinkle {
+    animation: none !important;
+  }
+}

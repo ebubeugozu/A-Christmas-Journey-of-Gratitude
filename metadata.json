@@ -1,0 +1,6 @@
+{
+  "name": "A Christmas Journey of Gratitude",
+  "description": "A heartfelt, private digital Christmas gift from Ebube to Uncle — an immersive journey of gratitude through an illuminated winter forest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
